@@ -1,0 +1,24 @@
+# Campus SOC triage rules in JagaLang
+let brute_threshold = 5
+
+rule "brute force login" severity high
+  when failed_logins >= brute_threshold and success_after_failures == true
+  then alert "Lock the account and force a password reset" score 80
+end
+
+rule "impossible travel" severity high
+  when country != home_country and hours_since_home_login < 3
+  then alert "Step up authentication and call the user" score 70
+end
+
+rule "suspicious attachment" severity medium
+  when contains(attachment_name, ".apk") or contains(attachment_name, ".scr")
+  then alert "Quarantine the message and warn the recipient" score 50
+end
+
+rule "off hours admin" severity medium
+  when is_admin == true and (hour < 6 or hour > 22)
+  then alert "Verify the change ticket for this admin session" score 40
+end
+
+print "triage complete"
